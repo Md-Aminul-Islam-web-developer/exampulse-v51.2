@@ -2487,14 +2487,14 @@ var APPSUB=(function(){try{return localStorage.getItem('ep_appsub')||'bm'}catch(
 var APPF={};
 function appsSig(){var r=document.documentElement;return (r.getAttribute('data-theme')||'auto')+(r.classList.contains('am')?'am':'')}
 function appsBox(){var bx=document.getElementById('appsbox');if(bx)return bx;bx=document.createElement('div');bx.id='appsbox';bx.style.cssText='display:none;padding:0 14px 12px;margin-top:-34px;position:relative';
- bx.innerHTML='<div style="display:flex;gap:8px;margin-bottom:8px"><button data-as="bm" class="appsb">📚 Boi Mission</button><button data-as="js" class="appsb">📘 Job Solution</button></div><div id="appfw"></div>';
+ bx.innerHTML='<div style="display:flex;gap:8px;margin-bottom:8px"><button data-as="bm" class="appsb">📚 Boi Mission</button><button data-as="js" class="appsb">📘 Job Solution</button><button data-as="map" class="appsb">🌍 মানচিত্র</button></div><div id="appfw"></div>';
  document.getElementById('v').after(bx);
  Array.prototype.forEach.call(bx.querySelectorAll('.appsb'),function(x){x.onclick=function(){APPSUB=x.dataset.as;try{localStorage.setItem('ep_appsub',APPSUB)}catch(e){}render()}});return bx}
 function appsShow(on){var bx=appsBox();bx.style.display=on?'block':'none';if(!on)return;
  var h=Math.max(300,window.innerHeight-240);
  Array.prototype.forEach.call(bx.querySelectorAll('.appsb'),function(x){x.className='appsb'+(x.dataset.as===APPSUB?' on':'')});
- ['bm','js'].forEach(function(k){var f=APPF[k],sig=appsSig();
-  if(k===APPSUB&&!f){f=APPF[k]=document.createElement('iframe');f.title=k;f.style.cssText='width:100%;border:0;border-radius:14px;background:#fff';f.dataset.sig=sig;f.src=k==='js'?'jobs.html':'book.html';document.getElementById('appfw').appendChild(f)}
+ ['bm','js','map'].forEach(function(k){var f=APPF[k],sig=k==='map'?'':appsSig();
+  if(k===APPSUB&&!f){f=APPF[k]=document.createElement('iframe');f.title=k;f.style.cssText='width:100%;border:0;border-radius:14px;background:#fff';f.dataset.sig=sig;f.src=k==='js'?'jobs.html':k==='map'?'map.html':'book.html';document.getElementById('appfw').appendChild(f)}
   else if(k===APPSUB&&f&&f.dataset.sig!==sig){f.dataset.sig=sig;f.contentWindow.location.reload()}
   if(f){f.style.height=h+'px';f.style.display=k===APPSUB?'block':'none'}})}
 function appsReset(){APPF={};var w=document.getElementById('appfw');if(w)w.innerHTML=''}
@@ -2502,7 +2502,7 @@ var _pswA=pswitch;pswitch=function(id){appsReset();return _pswA(id)};
 var _rApps=render;render=function(){_rApps();var nav=document.getElementById('nav'),b=document.createElement('button');b.setAttribute('data-t','apps');b.innerHTML='<span>🧩</span>Apps';
  if(tab==='apps'){Array.prototype.forEach.call(nav.children,function(x){x.className=''});b.className='on';document.getElementById('v').innerHTML='';nav.appendChild(b);appsShow(true);return}
  appsShow(false);nav.appendChild(b)};
-(function(){var g=(location.search.match(/[?&]go=(\w+)/)||[])[1];if(g==='bm'||g==='js'){APPSUB=g;tab='apps'}render()})();
+(function(){var g=(location.search.match(/[?&]go=(\w+)/)||[])[1];if(g==='bm'||g==='js'||g==='map'){APPSUB=g;tab='apps'}render()})();
 
 /* ---- v42: keep reminder in step with the embedded apps ---- */
 (function(){var tm=0;window.addEventListener('storage',function(e){if(e.key==='book-mission-sum'||e.key==='jobsolution-sum'){clearTimeout(tm);tm=setTimeout(function(){try{syncSW()}catch(x){}},1500)}})})();
@@ -2539,7 +2539,7 @@ function heroCard(E){try{var now=new Date(),t=iso(now),d=CFG.exd?days(now,new Da
  +'<div style="display:flex;gap:8px">'+chip('🔥 '+st,T('streak','টানা'))+chip('✅ '+te.length+'/'+g,T('today','আজ'))+chip('📋 '+tl,T('tasks','task বাকি'))+chip(av===null?'—':av+'%',T('avg 7','গড় ৭টা'))+'</div></section>'}catch(e){return''}}
 var _hHero=home;home=function(E){return heroCard(E)+_hHero(E)};
 (function(){var s=document.getElementById('moresh');
- var _nb=navRebuild;navRebuild=function(){_nb();var s=document.getElementById('moresh');if(s&&!s.querySelector('.ver')){var v=document.createElement('div');v.className='ver';v.style.cssText='grid-column:1/-1;text-align:center;font-size:11.5px;color:var(--mut,#64748b);padding-top:2px';v.textContent='ExamPulse v52 · '+T('data is stored on this device only','data শুধু এই ফোনে থাকে');s.appendChild(v)}}})();
+ var _nb=navRebuild;navRebuild=function(){_nb();var s=document.getElementById('moresh');if(s&&!s.querySelector('.ver')){var v=document.createElement('div');v.className='ver';v.style.cssText='grid-column:1/-1;text-align:center;font-size:11.5px;color:var(--mut,#64748b);padding-top:2px';v.textContent='ExamPulse v53 · '+T('data is stored on this device only','data শুধু এই ফোনে থাকে');s.appendChild(v)}}})();
 (function(){if(!('serviceWorker' in navigator))return;setTimeout(function(){if(!navigator.onLine)return;caches.match('./tesseract-core.wasm.js').then(function(m){if(m)return;navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({t:'warm'})})}).catch(function(){})},6000)})();
 render();
 </script>
@@ -2550,5 +2550,16 @@ var L=[["বাংলাবিদ (ব্যাকরণ)","প্রয়ো�
 L.forEach(function(r){var k=r[0]+'|'+r[1].toLowerCase();if(!have[k]){CH.push([r[0],r[1],0]);have[k]=1;n++}});
 pc();try{localStorage.setItem(K,'1')}catch(e){}
 try{render()}catch(e){}try{if(typeof cele==='function')cele('📚',n+' BCS topic added')}catch(e){}})();
+</script>
+<script>
+/* ---- v53: map full screen ---- */
+(function(){var st=document.createElement('style');st.textContent='#mapfs,#mapx{display:none;border:0;border-radius:12px;font:700 14px inherit;font-family:inherit;background:#0b2a45;color:#fff;min-height:44px}#mapfs{width:100%;margin-bottom:8px}#mapx{position:fixed;z-index:100001;left:0;right:0;top:0;border-radius:0;padding-top:env(safe-area-inset-top,0px);height:calc(44px + env(safe-area-inset-top,0px))}iframe.mapfull{position:fixed!important;z-index:100000;left:0;right:0;bottom:0;top:calc(44px + env(safe-area-inset-top,0px));width:100%!important;height:calc(100% - 44px - env(safe-area-inset-top,0px))!important;border-radius:0!important}';document.head.appendChild(st);
+function btn(id,text){var b=document.createElement('button');b.type='button';b.id=id;b.textContent=text;return b}
+var open=btn('mapfs','⛶ পুরো স্ক্রিনে দেখুন'),close=btn('mapx','✕ বন্ধ করুন');
+function full(on){var f=APPF.map;if(f)f.classList.toggle('mapfull',on);close.style.display=on&&f?'block':'none'}
+function sync(){var bx=appsBox(),w=document.getElementById('appfw');if(!open.parentNode){bx.insertBefore(open,w);bx.appendChild(close)}
+ var on=tab==='apps'&&APPSUB==='map';open.style.display=on?'block':'none';if(!on||!APPF.map)full(false)}
+open.onclick=function(){full(true)};close.onclick=function(){full(false)};
+var r=render;render=function(){r();sync()};sync();})();
 </script>
 </body></html>
